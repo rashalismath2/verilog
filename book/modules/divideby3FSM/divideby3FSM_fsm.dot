@@ -1,0 +1,12 @@
+digraph FSM {
+  rankdir=LR;
+  node [shape=circle];
+  __start [shape=point];
+  "s0";
+  "s1";
+  "s2";
+  __start -> "s0";
+  "s0" -> "s2" [label="out=0011"];
+  "s1" -> "s0" [label="out=0000"];
+  "s2" -> "s1" [label="out=1100"];
+}

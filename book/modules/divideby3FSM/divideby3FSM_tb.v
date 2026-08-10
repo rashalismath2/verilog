@@ -2,35 +2,36 @@
 
 module divideby3FSM_tb;
 
-reg a;
-reg b;
+reg clk;
+reg reset;
 wire y;
 
+// Device Under Test
 divideby3FSM uut (
-    .a(a),
-    .b(b),
+    .clk(clk),
+    .reset(reset),
     .y(y)
 );
 
+// 10 ns clock period
+always #5 clk = ~clk;
+
 initial begin
+    // Waveform output
     $dumpfile("wave.vcd");
     $dumpvars(0, divideby3FSM_tb);
 
-    a = 0;
-    b = 0;
-    #10;
+    // Initial values
+    clk = 0;
+    reset = 1;
 
-    a = 0;
-    b = 1;
-    #10;
+    // Keep reset active across at least one rising clock edge
+    #12;
+    reset = 0;
 
-    a = 1;
-    b = 0;
-    #10;
-
-    a = 1;
-    b = 1;
-    #10;
+    // Let FSM cycle through:
+    // S0 -> S1 -> S2 -> S0 -> ...
+    #60;
 
     $finish;
 end

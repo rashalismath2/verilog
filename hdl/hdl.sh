@@ -351,6 +351,19 @@ fsm() {
             print "  rankdir=LR;"
             print "  node [shape=circle];"
             print "  __start [shape=point];"
+
+            input_count = -1
+            output_count = -1
+        }
+
+        /^\.i / {
+            input_count = $2
+            next
+        }
+
+        /^\.o / {
+            output_count = $2
+            next
         }
 
         /^\.r / {
@@ -362,21 +375,55 @@ fsm() {
             next
         }
 
-        NF >= 4 {
-            input = $1
-            current = $2
-            next_state = $3
-            output = $4
+        NF > 0 {
+            input = ""
+            output = ""
+
+            if (input_count == 0) {
+                current = $1
+                next_state = $2
+
+                if (output_count > 0 && NF >= 3) {
+                    output = $3
+                }
+            }
+            else {
+                input = $1
+                current = $2
+                next_state = $3
+
+                if (output_count > 0 && NF >= 4) {
+                    output = $4
+                }
+            }
+
+            if (current == "" || next_state == "") {
+                next
+            }
 
             states[current] = 1
             states[next_state] = 1
 
-            label = "in=" input
-            if (output != "-") {
-                label = label " / out=" output
+            label = ""
+
+            if (input != "" && input != "-") {
+                label = "in=" input
             }
 
-            transitions[++count] = "  \"" current "\" -> \"" next_state "\" [label=\"" label "\"];"
+            if (output != "" && output != "-") {
+                if (label != "") {
+                    label = label " / "
+                }
+
+                label = label "out=" output
+            }
+
+            if (label != "") {
+                transitions[++count] = "  \"" current "\" -> \"" next_state "\" [label=\"" label "\"];"
+            }
+            else {
+                transitions[++count] = "  \"" current "\" -> \"" next_state "\";"
+            }
         }
 
         END {
