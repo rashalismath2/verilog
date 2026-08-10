@@ -1,0 +1,26 @@
+-------------------
+compile
+------------
+iverilog -o simulation and_gate.v and_gate_tb.v
+
+-------------------
+Run
+---------------
+vvp simulation
+
+-------------------
+Vawform
+-------------------
+surfer wave.vcd
+
+-------------------
+Synthesis
+---------------------
+yosys -p "read_verilog and_gate.v; prep -top and_gate; show"
+
+
+    export to png
+    ------------------
+    yosys -p "read_verilog and_gate.v; prep -top and_gate; show -format dot -prefix and_gate"
+    dot -Tpng and_gate.dot -o and_gate.png
+    open and_gate.png

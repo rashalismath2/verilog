@@ -1,0 +1,78 @@
+$date
+	Mon Aug 10 15:17:35 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module delays_tb $end
+$var wire 1 ! y $end
+$var reg 1 " a $end
+$var reg 1 # b $end
+$scope module uut $end
+$var wire 1 " a $end
+$var wire 1 # b $end
+$var wire 1 $ c $end
+$var wire 1 % n1 $end
+$var wire 1 & n2 $end
+$var wire 1 ' n3 $end
+$var wire 1 ! y $end
+$var wire 1 ( cb $end
+$var wire 1 ) bb $end
+$var wire 1 * ab $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+x*
+x)
+x(
+x'
+x&
+x%
+z$
+0#
+0"
+x!
+$end
+#1000
+1*
+1)
+#2000
+0'
+0&
+#10000
+1#
+#11000
+0)
+#13000
+0%
+#17000
+0!
+#20000
+0#
+1"
+#21000
+0*
+1)
+#23000
+x'
+x&
+#27000
+x!
+#30000
+1#
+#31000
+0)
+#33000
+0'
+0&
+#37000
+0!
+#40000
